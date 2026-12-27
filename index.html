@@ -306,6 +306,36 @@
   .key-table th { background: #f8fafc; font-weight: 800; position: sticky; top: 0; }
   .ans-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--success-bg); color: var(--success); font-weight: 800; }
 
+  
+  /* Guide Modal Styles */
+  .guide-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .guide-tab {
+    padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; color: #334155;
+  }
+  .guide-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .guide-card {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .guide-card h4 { font-size: 14.5px; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; }
+  .guide-card ul { padding-left: 18px; font-size: 13.5px; color: #334155; }
+  .guide-card li { margin-bottom: 5px; }
+  .guide-warn {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 12px; font-size: 13.5px; color: #92400e;
+  }
+  .code-sample {
+    background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-x: auto;
+    margin-top: 8px;
+  }
+  .tag-code {
+    background: #e2e8f0; color: #0f172a; padding: 1px 6px; border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700;
+  }
+
   @media print {
     header, .slogan-bar, .quiz-side, .quiz-nav, .quiz-toolbar, .teacher-bar, .modal-head button { display: none !important; }
     .modal-backdrop { position: static; background: #fff; padding: 0; }
@@ -372,6 +402,7 @@
         <div style="font-size:13px; color:var(--muted);">Chọn bộ đề để luyện tập ngay — đầy đủ đáp án và giải thích chi tiết từng phương án</div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline" style="border-color:#93c5fd; color:var(--primary-dark); background:var(--primary-light);" onclick="openGuideModal('en')">📖 Quy ước soạn đề</button>
         <button class="btn btn-outline" onclick="openImportCodeModal()">🔗 Nhập mã chia sẻ</button>
         <button class="btn btn-primary" onclick="openAddExamModal()">➕ Tải đề Word / PDF</button>
       </div>
@@ -444,6 +475,10 @@
     <div class="modal-head">
       <h3>➕ Tải bộ đề mới (Word .docx / PDF / Văn bản)</h3>
       <button class="icon-btn" onclick="closeModal('addExamModal')">✕</button>
+    </div>
+    <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 12px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:13px; color:#1e40af;">
+      <span>💡 <b>Mẹo cho đề Tiếng Anh (Reading/Cloze) &amp; Đúng/Sai:</b> Xem quy ước soạn đề để web nhận diện chuẩn 100%, không lẫn đoạn văn và câu hỏi.</span>
+      <button class="btn btn-primary btn-sm" onclick="openGuideModal('en')">📖 Xem quy ước &amp; Mẫu chuẩn</button>
     </div>
     <div class="form-group">
       <label>Tên bộ đề</label>
@@ -523,6 +558,117 @@
     <div style="display:flex; justify-content:flex-end; gap:8px;">
       <button class="btn btn-outline" onclick="closeModal('shareModal')">Đóng</button>
       <button class="btn btn-primary" id="shareActionBtn" onclick="confirmShareAction()">Thực hiện</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: AUTHORING GUIDE & CONVENTIONS -->
+<div id="guideModal" class="modal-backdrop hidden">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h3>📖 Hướng dẫn Quy ước Soạn đề Chuẩn (Word / PDF / Văn bản)</h3>
+      <button class="icon-btn" onclick="closeModal('guideModal')">✕</button>
+    </div>
+
+    <div class="guide-tabs">
+      <button class="guide-tab active" id="gTabEn" onclick="switchGuideTab('en')">🇬🇧 Môn Tiếng Anh (Reading / Cloze / Lỗi sai)</button>
+      <button class="guide-tab" id="gTabGen" onclick="switchGuideTab('gen')">📚 Các môn Trắc nghiệm &amp; Đúng/Sai (Sử, Hóa, Sinh...)</button>
+    </div>
+
+    <!-- TAB ENGLISH -->
+    <div id="guidePanelEn">
+      <div class="guide-warn">
+        <b>⚠️ Lưu ý quan trọng nhất cho môn Tiếng Anh (tránh lẫn phần Reading và Câu hỏi bên dưới):</b><br/>
+        Khi soạn bài <b>Đọc hiểu (Reading)</b> hoặc <b>Đục lỗ (Cloze Test)</b>, hãy giúp hệ thống biết chính xác <b>đoạn văn bắt đầu từ đâu, kết thúc ở đâu và áp dụng cho những câu nào</b> theo 1 trong 2 cách cực đơn giản sau:
+      </div>
+
+      <div class="guide-card">
+        <h4>1. Quy ước cho bài Reading &amp; Cloze Test (Đục lỗ) — Chuẩn 100%</h4>
+        <ul>
+          <li><b>Cách 1 (Khuyên dùng - Không bao giờ nhầm):</b> Bọc đoạn văn bằng thẻ <span class="tag-code">[ĐOẠN VĂN]</span> ... <span class="tag-code">[/ĐOẠN VĂN]</span>, đặt các câu hỏi ngay bên dưới, và sau câu hỏi cuối cùng của bài đọc thêm 1 dòng <span class="tag-code">[HẾT BÀI ĐỌC]</span> để các câu lẻ phía sau không bị dính nhầm đoạn văn.</li>
+          <li><b>Cách 2 (Tự động theo đề thi chuẩn):</b> Dòng tiêu đề ghi rõ phạm vi câu bằng tiếng Anh như <span class="tag-code">Read the following passage ... from 26 to 30.</span> → Web tự gắn đoạn văn cho đúng câu 26 đến 30; sang câu 31 hoặc gặp mục mới (<span class="tag-code">Mark the letter...</span>, <span class="tag-code">Circle the letter...</span>, <span class="tag-code">III. Grammar</span>) web sẽ <b>tự động ngắt đoạn văn</b>!</li>
+          <li><b>Nguyên tắc tách câu hỏi:</b> Mỗi câu hỏi bắt buộc đứng ở <b>đầu dòng</b> dạng <span class="tag-code">Question 26:</span>, <span class="tag-code">Câu 26.</span> hoặc <span class="tag-code">26.</span>. Với dạng Cloze Test, có thể viết gọn 1 dòng: <span class="tag-code">26. A. hold   B. organise   *C. celebrate   D. take place</span>.</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h4>2. Quy ước đánh dấu Đáp án đúng, Gạch chân (CLOSEST/OPPOSITE) &amp; Tìm lỗi sai</h4>
+        <ul>
+          <li><b>Đánh dấu đáp án đúng:</b> Trong file Word <span class="tag-code">.docx</span>, tô <b>chữ đỏ</b> cho phương án đúng; hoặc gõ thêm dấu sao <span class="tag-code">*</span> ngay trước chữ cái đáp án (ví dụ: <span class="tag-code">*B. which</span>) hoặc ghi thêm dòng <span class="tag-code">Đáp án: B</span> bên dưới.</li>
+          <li><b>Từ gạch chân (CLOSEST / OPPOSITE):</b> Chỉ cần gạch chân bình thường (<span class="tag-code">Ctrl + U</span>) trong Word (hoặc bọc <span class="tag-code">&lt;u&gt;từ cần hỏi&lt;/u&gt;</span> nếu dán văn bản).</li>
+          <li><b>Tìm lỗi sai (Error Identification):</b> Gạch chân 4 vị trí kèm <span class="tag-code">(A)</span>, <span class="tag-code">(B)</span>, <span class="tag-code">(C)</span>, <span class="tag-code">(D)</span> ngay sau từng cụm — Web tự động tách thành 4 nút chọn A, B, C, D.</li>
+          <li><b>Thêm giải thích (tùy chọn):</b> Ghi ngay dưới câu hỏi dòng <span class="tag-code">Giải thích: ...</span> (web tự ẩn đi, chỉ hiện khi học sinh chọn đúng hoặc Giáo viên bật chế độ trình chiếu).</li>
+        </ul>
+        <div class="code-sample" id="sampleEnCode">[ĐOẠN VĂN]
+Read the following passage and mark the letter A, B, C, or D to indicate the correct word that best fits each of the numbered blanks from 26 to 27.
+Every year on 31 December, thousands of people go to Times Square to (26) _______ New Year's Eve. Millions more watch the spectacular ball drop, (27) _______ has become a global tradition.
+[/ĐOẠN VĂN]
+26. A. hold   B. organise   *C. celebrate   D. take place
+Giải thích: ✅ Chọn C (celebrate): Cụm 'celebrate New Year's Eve' = đón Giao thừa. ❌ Loại A, B, D.
+27. A. who   *B. which   C. whose   D. where
+Giải thích: ✅ Chọn B (which): Đại từ quan hệ thay cho sự vật/sự kiện sau dấu phẩy.
+[HẾT BÀI ĐỌC]
+
+III. Circle the letter A, B, C, or D to indicate the word CLOSEST in meaning to the underlined word.
+28. The urban population is increasing &lt;u&gt;rapidly&lt;/u&gt; every year.
+A. very slowly   *B. very quickly   C. gradually   D. slightly
+Giải thích: ✅ Chọn B: 'rapidly' = nhanh chóng ≈ 'very quickly'.
+
+IV. Circle the letter A, B, C, or D to indicate the underlined part that needs correction.
+29. This &lt;u&gt;is&lt;/u&gt; (A) the &lt;u&gt;first time&lt;/u&gt; (B) I &lt;u&gt;had taken&lt;/u&gt; (C) a photo &lt;u&gt;of&lt;/u&gt; (D) this animal.
+Đáp án: C
+Giải thích: ✅ Chọn C (had taken → have taken): Sau 'This is the first time' dùng hiện tại hoàn thành.</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-outline btn-sm" onclick="copyTemplate('en')">📋 Sao chép mẫu Tiếng Anh</button>
+          <button class="btn btn-primary btn-sm" onclick="tryTemplateInModal('en')">🧪 Dán mẫu Tiếng Anh để thử ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB GENERAL -->
+    <div id="guidePanelGen" class="hidden">
+      <div class="guide-card">
+        <h4>1. Phần I — Câu trắc nghiệm nhiều phương án (4 lựa chọn A, B, C, D)</h4>
+        <ul>
+          <li>Mở đầu phần bằng dòng <span class="tag-code">Phần I. Câu trắc nghiệm nhiều phương án lựa chọn</span>.</li>
+          <li>Mỗi câu bắt đầu bằng <span class="tag-code">Câu 1.</span> (hoặc <span class="tag-code">Câu 1:</span>), tiếp theo là 4 phương án <span class="tag-code">A.</span> <span class="tag-code">B.</span> <span class="tag-code">C.</span> <span class="tag-code">D.</span> (để trên 1 dòng hoặc tách 4 dòng đều được).</li>
+          <li>Đánh dấu đáp án đúng bằng <b>chữ đỏ</b> trong Word, hoặc thêm dấu <span class="tag-code">*</span> trước chữ cái đáp án đúng (<span class="tag-code">*B. kinh tế.</span>), hoặc thêm dòng <span class="tag-code">Đáp án: B</span>.</li>
+          <li>Nếu có đoạn tư liệu dùng chung cho nhiều câu (ví dụ Câu 11–13), bọc bằng <span class="tag-code">[ĐOẠN VĂN]</span> ... <span class="tag-code">[/ĐOẠN VĂN]</span> và kết thúc bằng <span class="tag-code">[HẾT BÀI ĐỌC]</span> (hoặc ghi <span class="tag-code">Đọc đoạn tư liệu sau và trả lời các câu hỏi từ 11 đến 13:</span>).</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h4>2. Phần II — Câu trắc nghiệm Đúng / Sai (4 ý a, b, c, d kèm tư liệu)</h4>
+        <ul>
+          <li>Mở đầu phần bằng dòng <span class="tag-code">Phần II. Câu trắc nghiệm đúng sai</span>.</li>
+          <li>Mỗi câu ghi <span class="tag-code">Câu 1. Đọc đoạn tư liệu sau đây:</span> → các dòng nội dung đoạn tư liệu → 4 nhận định bắt đầu bằng <span class="tag-code">a)</span>, <span class="tag-code">b)</span>, <span class="tag-code">c)</span>, <span class="tag-code">d)</span>.</li>
+          <li>Gắn đáp án ở cuối mỗi ý dạng <span class="tag-code">→ [Đúng]</span> hoặc <span class="tag-code">→ [Sai]</span>. Khi học sinh làm bài, web sẽ <b>tự động ẩn hoàn toàn</b> phần nhãn đáp án này!</li>
+        </ul>
+        <div class="code-sample" id="sampleGenCode">Phần I. Câu trắc nghiệm nhiều phương án lựa chọn
+Câu 1. Trọng tâm của công cuộc Đổi mới ở Việt Nam (từ năm 1986) là lĩnh vực nào?
+A. Chính trị.
+*B. Kinh tế.
+C. Văn hoá.
+D. Tư tưởng.
+Giải thích: ✅ Chọn B: Đổi mới toàn diện nhưng lấy đổi mới kinh tế làm trọng tâm. ❌ Loại A, C, D.
+
+Phần II. Câu trắc nghiệm đúng sai
+Câu 1. Đọc đoạn tư liệu sau đây:
+“Đường lối đổi mới toàn diện và đồng bộ đất nước được đề ra tại Đại hội đại biểu toàn quốc lần thứ VI (1986)...”
+a) Đường lối Đổi mới được khởi xướng từ Đại hội đại biểu toàn quốc lần thứ VI (1986). → [Đúng]
+b) Đổi mới là thay đổi hoàn toàn mục tiêu xã hội chủ nghĩa của đất nước. → [Sai]
+c) Đổi mới kinh tế gắn liền với từng bước đổi mới hệ thống chính trị. → [Đúng]
+d) Việt Nam chỉ đổi mới lĩnh vực nông nghiệp, bỏ qua công nghiệp. → [Sai]
+Giải thích: a) Đúng theo tư liệu. b) Sai vì không thay đổi mục tiêu XHCN. c) Đúng. d) Sai vì đổi mới toàn diện.</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-outline btn-sm" onclick="copyTemplate('gen')">📋 Sao chép mẫu Trắc nghiệm &amp; Đúng/Sai</button>
+          <button class="btn btn-primary btn-sm" onclick="tryTemplateInModal('gen')">🧪 Dán mẫu vào khung để thử ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+      <button class="btn btn-outline" onclick="closeModal('guideModal')">Đóng hướng dẫn</button>
     </div>
   </div>
 </div>
@@ -1130,13 +1276,16 @@ async function extractDocxText(file) {
         else if (ch.nodeName === "w:br") txt += " ";
       }
       if (!txt) continue;
-      if (isRed && txt.trim()) markedRed = true;
+      if (isRed && txt.trim()) {
+        if (/^\s*[A-D][\.\)]/.test(txt)) txt = txt.replace(/^(\s*)([A-D][\.\)])/, "$1*$2");
+        else markedRed = true;
+      }
       if (isU && txt.trim() && !/^[A-D][\.\)]/.test(txt.trim())) txt = `<u>${txt}</u>`;
       line += txt;
     }
     line = line.replace(/<\/u>(\s*)<u>/g, "$1").trim();
     if (!line) continue;
-    if (markedRed && /^[A-D][\.\)]/.test(line)) line = "*" + line;
+    if (markedRed && /^[A-D][\.\)]/.test(line) && !line.startsWith("*")) line = "*" + line;
     lines.push(line);
   }
   return lines.join("\n");
@@ -1167,66 +1316,213 @@ async function extractPdfText(file) {
   return allLines.join("\n");
 }
 
+function openGuideModal(tab = 'en') {
+  switchGuideTab(tab);
+  document.getElementById("guideModal").classList.remove("hidden");
+}
+function switchGuideTab(tab) {
+  document.getElementById("gTabEn").classList.toggle("active", tab === 'en');
+  document.getElementById("gTabGen").classList.toggle("active", tab === 'gen');
+  document.getElementById("guidePanelEn").classList.toggle("hidden", tab !== 'en');
+  document.getElementById("guidePanelGen").classList.toggle("hidden", tab !== 'gen');
+}
+function copyTemplate(kind) {
+  const el = document.getElementById(kind === 'en' ? 'sampleEnCode' : 'sampleGenCode');
+  const txt = el.textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+  showToast("✅ Đã sao chép mẫu chuẩn!");
+}
+function tryTemplateInModal(kind) {
+  const el = document.getElementById(kind === 'en' ? 'sampleEnCode' : 'sampleGenCode');
+  closeModal("guideModal");
+  openAddExamModal();
+  document.getElementById("newExamTitle").value = kind === 'en' ? "Đề mẫu Tiếng Anh (Reading + Lỗi sai)" : "Đề mẫu Trắc nghiệm & Đúng/Sai";
+  document.getElementById("newExamSubject").value = kind === 'en' ? "Tiếng Anh 12" : "Lịch sử 12";
+  document.getElementById("newExamRaw").value = el.textContent;
+  document.getElementById("fileStatus").textContent = "✅ Đã dán sẵn mẫu chuẩn. Bấm 'Tạo & Lưu bộ đề' để xem kết quả ngay!";
+}
+
 function universalParse(rawText) {
   const lines = rawText.replace(/\r/g, "").split("\n").map((l) => l.trim()).filter(Boolean);
   const questions = [];
-  let mode = "mcq", currentSection = "Phần I. Trắc nghiệm", currentPassage = "", curQ = null;
+  let mode = "mcq";
+  let currentSection = "Phần I. Trắc nghiệm";
+  let currentPassage = "";
+  let inExplicitPassage = false;
+  let collectingAutoPassage = false;
+  let passageEndNum = null;
+  let curQ = null;
+
   function flushQ() {
     if (!curQ) return;
     if (curQ.type === "mcq" && curQ.options.length >= 2) {
       while (curQ.options.length < 4) curQ.options.push("");
       questions.push(curQ);
-    } else if (curQ.type === "tf" && curQ.statements.length >= 2) questions.push(curQ);
+    } else if (curQ.type === "tf" && curQ.statements.length >= 2) {
+      questions.push(curQ);
+    }
     curQ = null;
   }
-  for (const line of lines) {
-    if (/^(PHẦN|Phần)\s*(II|2|ĐÚNG\s*SAI)/i.test(line)) { flushQ(); mode = "tf"; currentSection = line; currentPassage = ""; continue; }
-    if (/^(PHẦN|Phần)\s*(I|1|TRẮC\s*NGHIỆM)/i.test(line)) { flushQ(); mode = "mcq"; currentSection = line; currentPassage = ""; continue; }
-    if (/^(Read the following|I\.\s*Read|II\.\s*Read|Đọc đoạn tư liệu sau và trả lời)/i.test(line)) { flushQ(); currentPassage = line; continue; }
 
-    const qMatch = line.match(/^(Câu|Question)\s*(\d+)\s*[\.:\)]\s*(.*)$/i) || (/^\d{1,3}[\.\)]\s+/.test(line) && line.match(/^()(\d{1,3})[\.\)]\s*(.*)$/));
+  function clearPassage() {
+    currentPassage = "";
+    inExplicitPassage = false;
+    collectingAutoPassage = false;
+    passageEndNum = null;
+  }
+
+  for (const line of lines) {
+    // 1. Explicit passage tags: [ĐOẠN VĂN] / [PASSAGE] ... [/ĐOẠN VĂN] / [/PASSAGE] / [HẾT BÀI ĐỌC]
+    if (/^\[(ĐOẠN VĂN|PASSAGE|BÀI ĐỌC)\]$/i.test(line)) {
+      flushQ();
+      currentPassage = "";
+      inExplicitPassage = true;
+      collectingAutoPassage = false;
+      passageEndNum = null;
+      continue;
+    }
+    if (/^\[\/(ĐOẠN VĂN|PASSAGE|BÀI ĐỌC)\]$/i.test(line)) {
+      inExplicitPassage = false;
+      collectingAutoPassage = false;
+      continue;
+    }
+    if (/^\[(HẾT BÀI ĐỌC|HẾT ĐOẠN VĂN|END PASSAGE|END)\]$/i.test(line)) {
+      flushQ();
+      clearPassage();
+      continue;
+    }
+
+    // If strictly inside [ĐOẠN VĂN] ... [/ĐOẠN VĂN], keep every line inside passage!
+    if (inExplicitPassage) {
+      // Also detect optional range like "from 26 to 30" inside the passage header
+      const rm = line.match(/(?:from|từ(?:\s+câu)?)\s+(\d+)\s+(?:to|đến(?:\s+câu)?|-)\s+(\d+)/i);
+      if (rm && !passageEndNum) passageEndNum = parseInt(rm[2], 10);
+      currentPassage += (currentPassage ? "\n" : "") + line;
+      continue;
+    }
+
+    // 2. Section switches (MCQ vs True/False)
+    if (/^(PHẦN|Phần)\s*(II|2|ĐÚNG\s*SAI)/i.test(line)) {
+      flushQ(); clearPassage(); mode = "tf"; currentSection = line; continue;
+    }
+    if (/^(PHẦN|Phần)\s*(I|1|TRẮC\s*NGHIỆM)/i.test(line)) {
+      flushQ(); clearPassage(); mode = "mcq"; currentSection = line; continue;
+    }
+
+    // 3. Auto-detect Reading / Cloze / Tư liệu header (starts new passage)
+    if (/^((?:I+|V|\d+)[\.\)]\s*)?(Read the following|Đọc đoạn tư liệu sau và trả lời|Đọc đoạn văn sau)/i.test(line)) {
+      flushQ();
+      clearPassage();
+      currentPassage = line;
+      collectingAutoPassage = true;
+      const rm = line.match(/(?:from|từ(?:\s+câu)?)\s+(\d+)\s+(?:to|đến(?:\s+câu)?|-)\s+(\d+)/i);
+      if (rm) passageEndNum = parseInt(rm[2], 10);
+      continue;
+    }
+
+    // 4. Non-reading instruction header (e.g. Circle the letter / Mark the letter / III. Grammar) -> MUST clear previous passage so standalone English questions don't inherit Reading!
+    if (/^((?:I+|IV|V|\d+)[\.\)]\s*)?(Circle the letter|Mark the letter|Choose the (?:correct|best|word)|Grammar|Vocabulary|CLOSEST|OPPOSITE|Error Identification|Find the mistake)/i.test(line) && !/^((?:Câu|Question)\s*\d+)/i.test(line)) {
+      flushQ();
+      clearPassage();
+      currentSection = line.slice(0, 70);
+      continue;
+    }
+
+    // 5. Explicit Answer line (e.g., "Đáp án: C" or "Answer: B")
+    const ansLine = line.match(/^(Đáp án|Answer|Key)\s*:\s*([A-D])\b/i);
+    if (curQ && curQ.type === "mcq" && ansLine) {
+      curQ.answer = ["A", "B", "C", "D"].indexOf(ansLine[2].toUpperCase());
+      continue;
+    }
+
+    // 6. Explanation line
+    if (curQ && /^(Giải thích|Lời giải|Hướng dẫn giải|HD)\s*:/i.test(line)) {
+      curQ.explanation = line.replace(/^(Giải thích|Lời giải|Hướng dẫn giải|HD)\s*:\s*/i, "");
+      continue;
+    }
+
+    // 7. New Question: "Câu 1.", "Question 26:", "26."
+    const qMatch = line.match(/^(Câu|Question)\s*(\d+)\s*[\.:\)]\s*(.*)$/i)
+      || (/^\d{1,3}[\.\)]\s+/.test(line) && line.match(/^()(\d{1,3})[\.\)]\s*(.*)$/));
     if (qMatch) {
       flushQ();
-      const num = qMatch[2]; let rest = qMatch[3].trim();
-      // Detect error-id inline (A)...(B)...(C)...(D)
+      collectingAutoPassage = false;
+      const num = parseInt(qMatch[2], 10);
+      // If question number exceeds passage range (e.g. Q31 after "from 26 to 30"), auto-clear passage!
+      if (passageEndNum !== null && num > passageEndNum) {
+        clearPassage();
+      }
+      let rest = qMatch[3].trim();
+
+      // Detect Error Identification inline (A)...(B)...(C)...(D)
       if (/\(A\)/.test(rest) && /\(B\)/.test(rest) && /\(C\)/.test(rest) && /\(D\)/.test(rest)) {
         const opts = ["A","B","C","D"].map((lt) => {
           const m = rest.match(new RegExp("<u>([^<]+)<\\/u>\\s*\\(" + lt + "\\)"));
           return m ? m[1].trim() : `(${lt})`;
         });
-        curQ = { id: "q_" + Date.now() + "_" + questions.length, origNum: "Câu " + num, section: currentSection, type: "mcq", passage: "", question: `Câu ${num}. ${rest}`, options: opts, answer: 0, explanation: "" };
+        curQ = {
+          id: "q_" + Date.now() + "_" + questions.length,
+          origNum: "Câu " + num,
+          section: currentSection,
+          type: "mcq",
+          passage: "",
+          hint: "Chọn phần gạch chân CẦN SỬA LỖI:",
+          question: `Câu ${num}. ${rest}`,
+          options: opts,
+          answer: 0,
+          explanation: ""
+        };
         continue;
       }
+
+      // Detect Cloze test inline options: "26. A. hold  B. organise  *C. celebrate  D. take place"
       let inlineOpts = null;
       if (/^[\*]?A[\.\)]\s+.+\s+[\*]?B[\.\)]\s+/i.test(rest)) {
-        inlineOpts = rest; rest = `Choose the correct word or phrase that best fits blank (${num}).`;
+        inlineOpts = rest;
+        rest = `Choose the correct word or phrase that best fits blank (${num}).`;
       }
+
       curQ = mode === "tf"
         ? { id: "q_" + Date.now() + "_" + questions.length, origNum: "Câu " + num, section: currentSection, type: "tf", passage: "", question: `Câu ${num}. ${rest}`, statements: [], answer: [], explanation: "" }
         : { id: "q_" + Date.now() + "_" + questions.length, origNum: "Câu " + num, section: currentSection, type: "mcq", passage: currentPassage, question: `Câu ${num}. ${rest}`, options: [], answer: 0, explanation: "" };
       if (inlineOpts) splitInlineOptions(inlineOpts, curQ);
       continue;
     }
-    if (curQ && /^(Giải thích|Lời giải|Hướng dẫn giải|HD)\s*:/i.test(line)) {
-      curQ.explanation = line.replace(/^(Giải thích|Lời giải|Hướng dẫn giải|HD)\s*:\s*/i, ""); continue;
+
+    // 8. Accumulate auto-detected passage lines BEFORE the first question of that passage
+    if (collectingAutoPassage && !curQ) {
+      currentPassage += "\n" + line;
+      continue;
     }
+
+    // 9. True/False body
     if (curQ && curQ.type === "tf") {
       const tfMatch = line.match(/^([a-d])\)\s*(.*)$/i);
       if (tfMatch) {
         let stmtText = tfMatch[2], isTrue = true;
         if (/(→|->)?\s*\[?(Sai)\]?\.?$/i.test(stmtText)) { isTrue = false; stmtText = stmtText.replace(/(→|->)?\s*\[?(Sai)\]?\.?$/i, "").trim(); }
         else if (/(→|->)?\s*\[?(Đúng)\]?\.?$/i.test(stmtText)) { isTrue = true; stmtText = stmtText.replace(/(→|->)?\s*\[?(Đúng)\]?\.?$/i, "").trim(); }
-        curQ.statements.push({ label: tfMatch[1].toLowerCase(), text: stmtText }); curQ.answer.push(isTrue);
-      } else if (curQ.statements.length === 0) curQ.passage = (curQ.passage ? curQ.passage + "\n" : "") + line;
+        curQ.statements.push({ label: tfMatch[1].toLowerCase(), text: stmtText });
+        curQ.answer.push(isTrue);
+      } else if (curQ.statements.length === 0) {
+        curQ.passage = (curQ.passage ? curQ.passage + "\n" : "") + line;
+      } else {
+        const last = curQ.statements[curQ.statements.length - 1];
+        let extra = line;
+        if (/(→|->)?\s*\[?(Sai)\]?\.?$/i.test(extra)) { curQ.answer[curQ.answer.length - 1] = false; extra = extra.replace(/(→|->)?\s*\[?(Sai)\]?\.?$/i, "").trim(); }
+        else if (/(→|->)?\s*\[?(Đúng)\]?\.?$/i.test(extra)) { curQ.answer[curQ.answer.length - 1] = true; extra = extra.replace(/(→|->)?\s*\[?(Đúng)\]?\.?$/i, "").trim(); }
+        if (extra) last.text += " " + extra;
+      }
       continue;
     }
+
+    // 10. MCQ body
     if (curQ && curQ.type === "mcq") {
       if (/^[\*]?[A-D][\.\)]\s*/.test(line)) splitInlineOptions(line, curQ);
       else if (curQ.options.length === 0) curQ.question += " " + line;
       else curQ.options[curQ.options.length - 1] += " " + line;
       continue;
     }
-    if (!curQ && currentPassage) currentPassage += "\n" + line;
   }
   flushQ();
   return questions;

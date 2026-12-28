@@ -373,8 +373,23 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700;
   }
 
+
+  .author-corner {
+    position: fixed; bottom: 14px; left: 16px; z-index: 60;
+    background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px);
+    border: 1px solid #bfdbfe; color: var(--primary-dark);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    display: inline-flex; align-items: center; gap: 5px;
+    user-select: none;
+  }
+  .author-corner span { color: var(--muted); font-weight: 600; }
+  @media (max-width: 600px) {
+    .author-corner { bottom: 10px; left: 10px; padding: 4px 10px; font-size: 11px; }
+  }
+
   @media print {
-    header, .slogan-bar, .quiz-side, .quiz-nav, .quiz-toolbar, .teacher-bar, .modal-head button { display: none !important; }
+    header, .slogan-bar, .author-corner, .quiz-side, .quiz-nav, .quiz-toolbar, .teacher-bar, .modal-head button { display: none !important; }
     .modal-backdrop { position: static; background: #fff; padding: 0; }
     .modal { box-shadow: none; max-height: none; overflow: visible; padding: 0; max-width: 100%; }
   }
@@ -384,7 +399,7 @@
 
 <div class="slogan-bar">
   <div class="slogan-track">
-    🚀 LUYỆN TẬP 12B — ÔN TẬP THÔNG MINH, HIỂU SÂU BẢN CHẤT, CHINH PHỤC ĐIỂM 9–10 CUỐI HỌC KÌ I &amp; TỐT NGHIỆP THPT! ✨ Hỗ trợ chế độ Giáo viên trình chiếu &amp; bảng đáp án chi tiết! 💪
+    ✨ MỖI TRANG SÁCH HÔM NAY LÀ MỘT NẤC THANG XÂY TƯƠNG LAI MAI SAU — KIÊN TRÌ RÈN LUYỆN TỪNG NGÀY ĐỂ CHẠM TỚI ƯỚC MƠ! 🚀
   </div>
 </div>
 
@@ -394,7 +409,7 @@
       <div class="brand-logo">LT</div>
       <div>
         <div class="brand-title">LUYỆN TẬP</div>
-        <div class="brand-sub">Nền tảng ôn thi &amp; giảng dạy trực tuyến 12B</div>
+        <div class="brand-sub">Nền tảng ôn thi &amp; giảng dạy trực tuyến • Trọngg Thuận</div>
       </div>
     </div>
     <div class="header-actions" id="headerActions">
@@ -792,6 +807,7 @@ Giải thích: a) Đúng theo tư liệu. b) Sai vì không thay đổi mục ti
   </div>
 </div>
 
+<div class="author-corner" title="Website học tập của Trọngg Thuận">✨ <span>Made by</span> Trọngg Thuận</div>
 <div id="toast" class="toast hidden"></div>
 
 <script>
@@ -1212,7 +1228,7 @@ function renderQuestion() {
         <span>📖 ĐOẠN VĂN / TƯ LIỆU (ÁP DỤNG CHO CÂU NÀY)</span>
         <span>Cuộn để xem toàn bộ</span>
       </div>
-      <div class="reading-body">${escapeHtml(q.passage)}</div>
+      <div class="reading-body">${renderRichText(q.passage)}</div>
     </div>
   ` : '';
 

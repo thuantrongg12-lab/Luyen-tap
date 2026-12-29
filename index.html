@@ -374,6 +374,91 @@
   }
 
 
+  
+  .timer-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
+  }
+  .btn-gold:hover { background: linear-gradient(135deg, #d97706, #b45309); }
+  .lb-modal {
+    background: linear-gradient(160deg, #1a1118 0%, #2a1826 55%, #19121e 100%);
+    color: #f8fafc; border: 1px solid rgba(251, 191, 36, 0.25);
+  }
+  .lb-modal .modal-head { border-bottom-color: rgba(255,255,255,0.12); }
+  .lb-modal .modal-head h3 { color: #fff; font-size: 22px; letter-spacing: 0.2px; }
+  .lb-modal .icon-btn { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2); }
+  .lb-modal .icon-btn:hover { background: rgba(255,255,255,0.2); }
+  .lb-profile {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 18px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 14px 16px; flex-wrap: wrap;
+  }
+  .lb-shield {
+    width: 54px; height: 60px; flex-shrink: 0;
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+    clip-path: polygon(50% 0%, 100% 18%, 92% 72%, 50% 100%, 8% 72%, 0% 18%);
+    display: flex; align-items: center; justify-content: center;
+    color: #1e293b; font-size: 22px; font-weight: 900;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  .lb-exp-bar {
+    height: 10px; background: rgba(255,255,255,0.14); border-radius: 999px;
+    overflow: hidden; margin: 7px 0 5px;
+  }
+  .lb-exp-fill {
+    height: 100%; background: linear-gradient(90deg, #fde047, #f59e0b, #ec4899);
+    border-radius: 999px; transition: width 0.4s ease;
+  }
+  .lb-filters {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 14px;
+  }
+  @media (max-width: 600px) { .lb-filters { grid-template-columns: 1fr; } }
+  .lb-filters label { display: block; font-size: 12px; color: #cbd5e1; font-weight: 700; margin-bottom: 4px; }
+  .lb-select {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    background: rgba(255,255,255,0.08); color: #fff;
+    border: 1px solid rgba(255,255,255,0.2); font-size: 13.5px; font-weight: 600; outline: none;
+  }
+  .lb-select option { background: #1e1522; color: #fff; }
+  .lb-my-rank {
+    font-size: 14px; font-weight: 700; color: #fde68a; margin-bottom: 12px;
+  }
+  .lb-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .lb-table th {
+    text-align: left; padding: 10px 10px; color: #cbd5e1; font-size: 12.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.14); font-weight: 700;
+  }
+  .lb-table td {
+    padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle;
+  }
+  .lb-row-me {
+    background: linear-gradient(90deg, rgba(217,119,6,0.55), rgba(180,83,9,0.25));
+    font-weight: 800;
+  }
+  .lb-rank-circle {
+    width: 28px; height: 28px; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
+    background: rgba(255,255,255,0.12); color: #fff;
+  }
+  .lb-rank-1 { background: #facc15; color: #422006; }
+  .lb-rank-2 { background: #e2e8f0; color: #0f172a; }
+  .lb-rank-3 { background: #fb923c; color: #431407; }
+  .lb-mini-shield {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 24px; margin-right: 6px; font-size: 11px; font-weight: 900;
+    background: linear-gradient(180deg, #f8fafc, #cbd5e1); color: #1e293b;
+    clip-path: polygon(50% 0%, 100% 18%, 92% 72%, 50% 100%, 8% 72%, 0% 18%);
+    vertical-align: middle;
+  }
+  .lb-foot {
+    margin-top: 12px; font-size: 12px; color: #94a3b8; text-align: right; font-style: italic;
+  }
+
   .author-corner {
     position: fixed; bottom: 14px; left: 16px; z-index: 60;
     background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px);
@@ -413,6 +498,7 @@
       </div>
     </div>
     <div class="header-actions" id="headerActions">
+      <button class="btn btn-gold btn-sm" id="lbHeaderBtn" onclick="openLeaderboardModal()">🏆 Bảng xếp hạng</button>
       <button class="icon-btn" id="soundToggleBtn" title="Bật/Tắt âm thanh" onclick="toggleSound()">🔊</button>
       <button class="btn btn-outline btn-sm hidden" id="aiSettingsBtn" onclick="openAiModal()">⚙️ Cài đặt AI &amp; Đám mây</button>
       <div class="user-pill hidden" id="userPill"></div>
@@ -491,6 +577,8 @@
             <label style="display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:600; color:var(--muted); cursor:pointer;">
               <input type="checkbox" id="autoNextToggle" onchange="toggleAutoNext()" /> Tự chuyển câu nhanh
             </label>
+            <span class="timer-pill" id="quizTimerPill">⏱️ 00:00</span>
+            <button class="btn btn-gold btn-sm" onclick="submitExamToLeaderboard(true)">🏁 Nộp bài &amp; Lưu BXH</button>
             <button class="btn btn-outline btn-sm" style="border-color:#93c5fd; color:var(--primary-dark);" onclick="openExportCodeModal(activeExam.id)">🔗 Chia sẻ link</button>
             <button class="btn btn-outline btn-sm" onclick="resetCurrentExam()">🔄 Làm lại</button>
           </div>
@@ -811,6 +899,61 @@ Giải thích: a) Đúng theo tư liệu. b) Sai vì không thay đổi mục ti
   </div>
 </div>
 
+<!-- MODAL: LEADERBOARD & RANKING -->
+<div id="leaderboardModal" class="modal-backdrop hidden">
+  <div class="modal modal-lg lb-modal">
+    <div class="modal-head">
+      <h3>🏆 Bảng xếp hạng</h3>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="loadLeaderboardData()">🔄 Tải lại</button>
+        <button class="icon-btn" onclick="closeModal('leaderboardModal')">✕</button>
+      </div>
+    </div>
+
+    <div class="lb-profile" id="lbProfileBox">
+      <div class="lb-shield" id="lbMyLevel">0</div>
+      <div style="flex:1; min-width:200px;">
+        <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
+          <strong style="font-size:18px; color:#fff;" id="lbLevelTitle">Cấp 0</strong>
+          <span style="font-size:14px; font-weight:700; color:#fde047;" id="lbExpText">0 EXP</span>
+        </div>
+        <div class="lb-exp-bar"><div class="lb-exp-fill" id="lbExpFill" style="width:0%"></div></div>
+        <div style="font-size:12.5px; color:#cbd5e1;" id="lbNextLevelText">Còn 100 EXP nữa lên cấp 1</div>
+      </div>
+    </div>
+
+    <div class="lb-filters">
+      <div>
+        <label>Bảng (Bộ đề)</label>
+        <select id="lbExamSelect" class="lb-select" onchange="loadLeaderboardData()"></select>
+      </div>
+      <div>
+        <label>Lớp</label>
+        <select id="lbClassSelect" class="lb-select" onchange="renderLeaderboardTable()">
+          <option value="ALL">Tất cả các lớp</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="lb-my-rank" id="lbMyRankText">Đang tải bảng xếp hạng...</div>
+    <div style="overflow-x:auto;">
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th style="width:65px;">Hạng</th>
+            <th>Học sinh</th>
+            <th style="width:90px;">Lớp</th>
+            <th style="width:85px;">Điểm</th>
+            <th style="width:95px;">Thời gian</th>
+          </tr>
+        </thead>
+        <tbody id="lbTableBody"></tbody>
+      </table>
+    </div>
+    <div class="lb-foot">💡 Bằng điểm thì ai làm nhanh hơn xếp trên. Câu chọn sai lần đầu vẫn tính sai khi chọn lại.</div>
+  </div>
+</div>
+
 <div class="author-corner" title="Website học tập của Trọngg Thuận">✨ <span>Made by</span> Trọngg Thuận</div>
 <div id="toast" class="toast hidden"></div>
 
@@ -902,6 +1045,9 @@ let currentExportExam = null;
 let currentCompactCode = "";
 let selectedSubjectFilter = "ALL";
 let teacherRevealMode = false;
+let examTimers = {};
+let quizTimerInterval = null;
+let lbCurrentEntries = [];
 
 function normalizeVi(str) {
   return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/\s+/g, " ").trim();
@@ -1086,6 +1232,7 @@ function handleLogin() {
   }
 }
 function logout() {
+  stopExamTimer();
   currentUser = null; SafeStorage.set("user", null);
   renderHeader();
   document.getElementById("dashView").classList.add("hidden");
@@ -1119,7 +1266,35 @@ function openLoginFromGuest() {
   const gl = document.getElementById("guestLoginBtn");
   if (gl) gl.classList.add("hidden");
 }
+function stopExamTimer() {
+  if (quizTimerInterval) { clearInterval(quizTimerInterval); quizTimerInterval = null; }
+}
+function formatTimeMMSS(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(s / 60), r = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+function getTimerKey(examId) { return getUserKey() + "__" + examId; }
+function getExamElapsed(examId) { return Number(examTimers[getTimerKey(examId)] || 0); }
+function startExamTimer(examId) {
+  stopExamTimer();
+  const pill = document.getElementById("quizTimerPill");
+  if (pill) pill.textContent = "⏱️ " + formatTimeMMSS(getExamElapsed(examId));
+  quizTimerInterval = setInterval(() => {
+    if (!activeExam || activeExam.id !== examId) return;
+    if (teacherRevealMode && isTeacherOrAdmin(currentUser)) return;
+    const prog = getExamProgress(examId);
+    const doneAll = activeExam.questions.every((q) => prog[q.id]?.solved || prog[q.id]?.isCorrect || prog[q.id]?.firstTryWrong);
+    if (doneAll) return;
+    const tk = getTimerKey(examId);
+    examTimers[tk] = (Number(examTimers[tk]) || 0) + 1;
+    if (examTimers[tk] % 5 === 0) SafeStorage.set("examTimers", examTimers);
+    if (pill) pill.textContent = "⏱️ " + formatTimeMMSS(examTimers[tk]);
+  }, 1000);
+}
+
 function goHome() {
+  stopExamTimer();
   if (!currentUser) {
     document.getElementById("loginView").classList.remove("hidden");
     document.getElementById("dashView").classList.add("hidden");
@@ -1157,7 +1332,7 @@ function renderDashboard() {
   document.getElementById("examGrid").innerHTML = filtered.map((ex) => {
     const prog = getExamProgress(ex.id);
     const total = ex.questions.length;
-    const correctCount = ex.questions.filter((q) => prog[q.id]?.isCorrect).length;
+    const correctCount = ex.questions.filter((q) => prog[q.id]?.isCorrect && !prog[q.id]?.firstTryWrong).length;
     const pct = total ? Math.round((correctCount / total) * 100) : 0;
     const isDefault = DEFAULT_EXAMS.some((d) => d.id === ex.id);
     const isCloud = Boolean(ex.isCloudPublic && cloudExams.some((c) => c.id === ex.id));
@@ -1249,6 +1424,7 @@ function startExam(examId) {
   document.getElementById("autoNextToggle").checked = autoNext;
   document.getElementById("teacherBar").classList.toggle("hidden", !isTeacherOrAdmin(currentUser));
   renderHeader();
+  startExamTimer(examId);
   renderQuestion();
 }
 
@@ -1259,10 +1435,12 @@ function toggleTeacherReveal() {
 }
 
 function resetCurrentExam() {
-  if (!activeExam || !confirm("Xóa tiến độ để làm lại từ đầu bộ đề này?")) return;
+  if (!activeExam || !confirm("Xóa tiến độ & đồng hồ để làm lại từ đầu bộ đề này?")) return;
   const uk = getUserKey();
   if (allProgress[uk]) allProgress[uk][activeExam.id] = {};
-  saveProgress(); currentQIndex = 0; renderQuestion(); showToast("Đã đặt lại bài làm!");
+  examTimers[getTimerKey(activeExam.id)] = 0;
+  SafeStorage.set("examTimers", examTimers);
+  saveProgress(); currentQIndex = 0; startExamTimer(activeExam.id); renderQuestion(); showToast("Đã đặt lại bài làm & đồng hồ!");
 }
 
 function moveQuestion(delta) {
@@ -1347,7 +1525,7 @@ function renderQuestion() {
     const tried = state.tried || [];
     body.innerHTML = `<div class="opt-list">` + q.options.map((opt, idx) => {
       let cls = "";
-      if ((state.isCorrect || reveal) && idx === q.answer) cls = "correct";
+      if ((state.solved || state.isCorrect || reveal) && idx === q.answer) cls = "correct";
       else if (tried.includes(idx) && idx !== q.answer) cls = "wrong";
       return `
         <button class="opt-btn ${cls}" onclick="pickMcq(${idx})">
@@ -1358,12 +1536,13 @@ function renderQuestion() {
   }
 
   const expWrap = document.getElementById("expWrap");
-  if (state.isCorrect || state.tfChecked || reveal) {
+  if (state.solved || state.isCorrect || state.tfChecked || reveal) {
     const expText = q.explanation || "Chưa có lời giải thích sẵn cho câu này.";
+    const wrongNote = state.firstTryWrong && !reveal ? '<span style="color:#dc2626; font-size:12px;">(Tính sai do chọn nhầm lần đầu)</span>' : '';
     expWrap.innerHTML = `
       <div class="exp-box">
         <div class="exp-head">
-          <span>💡 Giải thích đáp án ${reveal ? '(Chế độ Giáo viên)' : ''}</span>
+          <span>💡 Giải thích đáp án ${reveal ? '(Chế độ Giáo viên)' : ''} ${wrongNote}</span>
           ${isAdminUser(currentUser) ? `
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-outline btn-sm" onclick="aiExplainCurrent(false)">✨ AI giải thích sâu hơn</button>
@@ -1379,16 +1558,19 @@ function renderQuestion() {
   document.getElementById("prevBtn").disabled = currentQIndex === 0;
   const nextBtn = document.getElementById("nextBtn");
   nextBtn.disabled = currentQIndex === total - 1;
-  nextBtn.className = (state.isCorrect || state.tfChecked || reveal) ? "btn btn-success" : "btn btn-primary";
+  nextBtn.className = (state.solved || state.isCorrect || state.tfChecked || reveal) ? "btn btn-success" : "btn btn-primary";
 
-  const correctTotal = activeExam.questions.filter((item) => prog[item.id]?.isCorrect).length;
-  document.getElementById("scoreLive").textContent = `Đúng: ${correctTotal}/${total} câu`;
+  const correctTotal = activeExam.questions.filter((item) => prog[item.id]?.isCorrect && !prog[item.id]?.firstTryWrong).length;
+  const wrongTotal = activeExam.questions.filter((item) => prog[item.id]?.firstTryWrong).length;
+  const score10 = total ? Math.round((correctTotal / total) * 1000) / 100 : 0;
+  document.getElementById("scoreLive").textContent = `Đúng: ${correctTotal}/${total} • Sai: ${wrongTotal} • Điểm: ${score10}`;
   document.getElementById("sideStat").textContent = `${correctTotal}/${total}`;
 
   document.getElementById("paletteGrid").innerHTML = activeExam.questions.map((item, idx) => {
     const st = prog[item.id] || {};
     let cls = "pal-btn";
     if (idx === currentQIndex) cls += " current";
+    else if (st.firstTryWrong) cls += " wrong";
     else if (st.isCorrect) cls += " done";
     else if ((st.tried && st.tried.length) || st.tfChecked) cls += " wrong";
     return `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
@@ -1402,11 +1584,25 @@ function pickMcq(idx) {
   if (!st.tried) st.tried = [];
   if (!st.tried.includes(idx)) st.tried.push(idx);
   if (idx === q.answer) {
-    st.isCorrect = true; playTone(true); prog[q.id] = st; saveProgress(); renderQuestion();
+    st.solved = true;
+    if (!st.firstTryWrong) {
+      st.isCorrect = true;
+    } else {
+      st.isCorrect = false;
+    }
+    playTone(true); prog[q.id] = st; saveProgress(); renderQuestion();
+    if (st.firstTryWrong) {
+      showToast("Đã mở giải thích (câu này vẫn tính sai do chọn nhầm lần đầu).");
+    }
+    checkAutoSubmitIfComplete();
     if (autoNext && currentQIndex < activeExam.questions.length - 1) setTimeout(() => moveQuestion(1), 900);
   } else {
+    if (!st.solved && !st.isCorrect) {
+      st.firstTryWrong = true;
+      st.isCorrect = false;
+    }
     playTone(false); prog[q.id] = st; saveProgress(); renderQuestion();
-    showToast("Chưa đúng rồi, thử chọn lại nhé!");
+    showToast("❌ Sai rồi! Câu này đã tính sai — chọn đáp án đúng để xem giải thích & qua câu mới nhé.");
   }
 }
 function pickTf(stmtIdx, val) {
@@ -1424,8 +1620,216 @@ function checkTfAnswer() {
   if (!st.tfSelected || st.tfSelected.some((v) => v === null)) return showToast("Hãy chọn Đúng/Sai đủ 4 ý a, b, c, d trước nhé!");
   st.tfChecked = true;
   const allOk = q.answer.every((exp, i) => st.tfSelected[i] === exp);
-  st.isCorrect = allOk; playTone(allOk); prog[q.id] = st; saveProgress(); renderQuestion();
-  showToast(allOk ? "🎉 Chính xác cả 4 ý!" : "Xem lại các ý đỏ và đọc giải thích nhé!");
+  if (!st.tfFirstChecked) {
+    st.tfFirstChecked = true;
+    if (allOk) { st.isCorrect = true; st.solved = true; }
+    else { st.firstTryWrong = true; st.isCorrect = false; }
+  } else if (allOk) {
+    st.solved = true;
+    if (st.firstTryWrong) st.isCorrect = false;
+  }
+  playTone(allOk); prog[q.id] = st; saveProgress(); renderQuestion();
+  checkAutoSubmitIfComplete();
+  if (allOk) {
+    showToast(st.firstTryWrong ? "Đã sửa đúng cả 4 ý (câu này vẫn tính sai do nhầm lần đầu)." : "🎉 Chính xác cả 4 ý!");
+  } else {
+    showToast("❌ Chưa đúng hết! Câu này đã tính sai — xem lại các ý đỏ nhé.");
+  }
+}
+
+/* ================= 6B. EXP, LEVEL & LEADERBOARD (FIREBASE) ================= */
+function computeMyExp() {
+  const uk = getUserKey();
+  const userProg = allProgress[uk] || {};
+  let totalExp = 0;
+  for (const exId of Object.keys(userProg)) {
+    const p = userProg[exId] || {};
+    for (const qId of Object.keys(p)) {
+      if (p[qId]?.isCorrect && !p[qId]?.firstTryWrong) totalExp += 10;
+    }
+  }
+  return totalExp;
+}
+function getLevelInfo(exp) {
+  let level = 0, need = 100, rem = exp;
+  while (rem >= need) {
+    rem -= need;
+    level++;
+    need = 100 + level * 50;
+  }
+  return {
+    level,
+    exp,
+    currentInLevel: rem,
+    neededForNext: need,
+    remaining: need - rem,
+    pct: Math.min(100, Math.round((rem / need) * 100))
+  };
+}
+function safeFbKey(str) {
+  return String(str || "x").replace(/[.#$\[\]\/\s]+/g, "_").slice(0, 64);
+}
+function checkAutoSubmitIfComplete() {
+  if (!activeExam || !currentUser) return;
+  const prog = getExamProgress(activeExam.id);
+  const total = activeExam.questions.length;
+  const answeredAll = activeExam.questions.every((q) => prog[q.id]?.solved || prog[q.id]?.isCorrect);
+  if (answeredAll && total > 0) {
+    submitExamToLeaderboard(false);
+  }
+}
+async function submitExamToLeaderboard(manualClick = false) {
+  if (!activeExam) return;
+  if (!currentUser) {
+    if (manualClick) showToast("Vui lòng đăng nhập tên & lớp trước khi lưu Bảng xếp hạng!");
+    return;
+  }
+  const prog = getExamProgress(activeExam.id);
+  const total = activeExam.questions.length;
+  const correct = activeExam.questions.filter((q) => prog[q.id]?.isCorrect && !prog[q.id]?.firstTryWrong).length;
+  const score = total ? Math.round((correct / total) * 1000) / 100 : 0;
+  const timeSec = Math.max(1, getExamElapsed(activeExam.id));
+  SafeStorage.set("examTimers", examTimers);
+  const lv = getLevelInfo(computeMyExp());
+
+  const dbUrl = getCloudDbUrl();
+  if (!dbUrl) {
+    if (manualClick) showToast("⚠️ Chưa kết nối Đám mây Firebase để lưu Bảng xếp hạng.");
+    return;
+  }
+  const exKey = safeFbKey(activeExam.id);
+  const uKey = safeFbKey(getUserKey());
+  const entry = {
+    name: currentUser.name,
+    className: currentUser.className || "",
+    score,
+    correct,
+    total,
+    timeSec,
+    level: lv.level,
+    exp: lv.exp,
+    updatedAt: Date.now()
+  };
+
+  try {
+    // Check existing best score on cloud so we keep their best record
+    let shouldWrite = true;
+    const prevRes = await fetch(`${dbUrl}/leaderboard/${exKey}/${uKey}.json`);
+    if (prevRes.ok) {
+      const prev = await prevRes.json();
+      if (prev && typeof prev.score === "number") {
+        if (prev.score > entry.score || (prev.score === entry.score && prev.timeSec <= entry.timeSec)) {
+          shouldWrite = false;
+        }
+      }
+    }
+    if (shouldWrite) {
+      const putRes = await fetch(`${dbUrl}/leaderboard/${exKey}/${uKey}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry)
+      });
+      if (!putRes.ok) throw new Error("HTTP " + putRes.status);
+    }
+    if (manualClick) {
+      showToast(shouldWrite
+        ? `🏆 Đã lưu điểm ${score}/10 (${formatTimeMMSS(timeSec)}) lên Bảng xếp hạng!`
+        : `🏆 Đã hoàn thành ${score}/10! Hệ thống giữ kỷ lục cao hơn trước đó của bạn.`);
+      openLeaderboardModal(activeExam.id);
+    } else {
+      showToast(`🎉 Hoàn thành bộ đề! Điểm: ${score}/10 — Đã tự động cập nhật BXH!`);
+    }
+  } catch (e) {
+    if (manualClick) showToast("❌ Lỗi lưu BXH: " + e.message);
+  }
+}
+
+function openLeaderboardModal(preselectExamId = null) {
+  const exams = getAllExams();
+  const sel = document.getElementById("lbExamSelect");
+  const targetId = preselectExamId || (activeExam ? activeExam.id : (exams[0] ? exams[0].id : ""));
+  sel.innerHTML = exams.map((e) => `<option value="${escapeHtml(e.id)}" ${e.id === targetId ? 'selected' : ''}>${escapeHtml(e.title)}</option>`).join("");
+
+  const lv = getLevelInfo(computeMyExp());
+  document.getElementById("lbMyLevel").textContent = lv.level;
+  document.getElementById("lbLevelTitle").textContent = `Cấp ${lv.level}`;
+  document.getElementById("lbExpText").textContent = `${lv.exp} EXP`;
+  document.getElementById("lbExpFill").style.width = `${lv.pct}%`;
+  document.getElementById("lbNextLevelText").textContent = `Còn ${lv.remaining} EXP nữa lên cấp ${lv.level + 1}`;
+
+  document.getElementById("leaderboardModal").classList.remove("hidden");
+  loadLeaderboardData();
+}
+
+async function loadLeaderboardData() {
+  const exId = document.getElementById("lbExamSelect").value;
+  const tbody = document.getElementById("lbTableBody");
+  const rankTxt = document.getElementById("lbMyRankText");
+  rankTxt.textContent = "⏳ Đang tải bảng xếp hạng từ Đám mây...";
+  tbody.innerHTML = "";
+
+  const dbUrl = getCloudDbUrl();
+  if (!dbUrl || !exId) {
+    rankTxt.textContent = "Chưa có dữ liệu bảng xếp hạng.";
+    return;
+  }
+  try {
+    const res = await fetch(`${dbUrl}/leaderboard/${safeFbKey(exId)}.json`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const list = [];
+    if (data && typeof data === "object") {
+      for (const [k, v] of Object.entries(data)) {
+        if (!v || typeof v.score !== "number") continue;
+        list.push({ ...v, userKey: k });
+      }
+    }
+    // Sort: highest score first; tie-breaker: fastest time first
+    list.sort((a, b) => (b.score - a.score) || ((a.timeSec || 999999) - (b.timeSec || 999999)));
+    lbCurrentEntries = list;
+
+    const classes = ["ALL", ...new Set(list.map((x) => (x.className || "").trim()).filter(Boolean))];
+    const cSel = document.getElementById("lbClassSelect");
+    const prevC = cSel.value;
+    cSel.innerHTML = classes.map((c) => `<option value="${escapeHtml(c)}" ${c === prevC ? 'selected' : ''}>${c === 'ALL' ? 'Tất cả các lớp' : 'Lớp ' + escapeHtml(c)}</option>`).join("");
+    renderLeaderboardTable();
+  } catch (e) {
+    rankTxt.textContent = "⚠️ Không tải được BXH: " + e.message;
+  }
+}
+
+function renderLeaderboardTable() {
+  const classFilter = document.getElementById("lbClassSelect").value;
+  const rows = classFilter === "ALL"
+    ? lbCurrentEntries
+    : lbCurrentEntries.filter((x) => (x.className || "").trim() === classFilter);
+
+  const myKey = safeFbKey(getUserKey());
+  const myIdx = rows.findIndex((x) => x.userKey === myKey);
+  const rankTxt = document.getElementById("lbMyRankText");
+  if (!rows.length) {
+    rankTxt.textContent = "Chưa có bạn nào nộp bài ở bộ đề này. Hãy là người đầu tiên leo Top 1 nhé! 🚀";
+    document.getElementById("lbTableBody").innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:24px;">Chưa có dữ liệu xếp hạng.</td></tr>`;
+    return;
+  }
+  rankTxt.textContent = myIdx >= 0
+    ? `Em đang ở hạng ${myIdx + 1} trên ${rows.length} bạn.`
+    : `Có ${rows.length} bạn đã lên bảng xếp hạng. Làm bài & bấm "Nộp bài & Lưu BXH" để ghi danh nhé!`;
+
+  document.getElementById("lbTableBody").innerHTML = rows.map((r, i) => {
+    const rank = i + 1;
+    const isMe = r.userKey === myKey;
+    const rankCls = rank === 1 ? "lb-rank-1" : (rank === 2 ? "lb-rank-2" : (rank === 3 ? "lb-rank-3" : ""));
+    const scoreDisplay = String(r.score).replace(".", ",");
+    return `
+      <tr class="${isMe ? 'lb-row-me' : ''}">
+        <td><span class="lb-rank-circle ${rankCls}">${rank}</span></td>
+        <td><span class="lb-mini-shield">${Number(r.level || 0)}</span>${escapeHtml(r.name)}</td>
+        <td>${escapeHtml(r.className || "")}</td>
+        <td><b>${scoreDisplay}</b></td>
+        <td>${formatTimeMMSS(r.timeSec)}</td>
+      </tr>`;
+  }).join("");
 }
 
 /* ================= 7. ANSWER KEY MODAL & CSV EXPORT FOR TEACHERS ================= */
@@ -2405,7 +2809,7 @@ async function resolveDeepLinkFromUrl() {
     document.getElementById("cloudLoadingView").classList.remove("hidden");
   }
 
-  await SafeStorage.hydrate(["user", "customExams", "cloudExamsCache", "progress", "sound", "autoNext", "geminiApiKey", "cloudDbUrl"]);
+  await SafeStorage.hydrate(["user", "customExams", "cloudExamsCache", "progress", "examTimers", "sound", "autoNext", "geminiApiKey", "cloudDbUrl"]);
   currentUser = SafeStorage.get("user", null);
   if (currentUser && isAdminIdentity(currentUser.name, currentUser.className, currentUser.role) && !isAdminUser(currentUser)) {
     currentUser = null;
@@ -2414,6 +2818,7 @@ async function resolveDeepLinkFromUrl() {
   customExams = SafeStorage.get("customExams", []);
   cloudExams = SafeStorage.get("cloudExamsCache", []);
   allProgress = SafeStorage.get("progress", {});
+  examTimers = SafeStorage.get("examTimers", {});
   soundEnabled = SafeStorage.get("sound", true);
   autoNext = SafeStorage.get("autoNext", false);
   document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
